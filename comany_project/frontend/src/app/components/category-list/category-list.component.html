@@ -1,0 +1,86 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Category Management</h2>
+    <button class="btn btn-primary" (click)="openForm()" *ngIf="!showForm">
+      <i class="bi bi-plus-circle"></i> Add Category
+    </button>
+  </div>
+
+  <!-- Category Form -->
+  <div class="card mb-4" *ngIf="showForm">
+    <div class="card-header">
+      <h5>{{ isEditMode ? 'Edit Category' : 'Add New Category' }}</h5>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="saveCategory()">
+        <div class="mb-3">
+          <label for="name" class="form-label">Category Name *</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="name" 
+            [(ngModel)]="selectedCategory.name" 
+            name="name"
+            required>
+        </div>
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea 
+            class="form-control" 
+            id="description" 
+            rows="3"
+            [(ngModel)]="selectedCategory.description"
+            name="description"></textarea>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-success">
+            {{ isEditMode ? 'Update' : 'Save' }}
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="closeForm()">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Categories Table -->
+  <div class="card">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-striped table-hover">
+          <thead class="table-dark">
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Description</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let category of categories">
+              <td>{{ category.id }}</td>
+              <td>{{ category.name }}</td>
+              <td>{{ category.description || '-' }}</td>
+              <td>
+                <button 
+                  class="btn btn-sm btn-warning me-2" 
+                  (click)="editCategory(category)">
+                  Edit
+                </button>
+                <button 
+                  class="btn btn-sm btn-danger" 
+                  (click)="deleteCategory(category.id!)">
+                  Delete
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="categories.length === 0">
+              <td colspan="4" class="text-center">No categories found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
